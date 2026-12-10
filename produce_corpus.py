@@ -29,8 +29,8 @@ def main(gold_file):
 		# converted = cad.treat_sentence(segmented, conversion_dict=conversion_dict)
 		converted = cad.treat_sentence(lowered, conversion_dict=conversion_dict)
 		nfc_converted = unicodedata.normalize('NFC', converted)
-		segmented = cad.change_segmentation(sentence=nfc_converted)
-		dataset.append((segmented, lowered))
+		# segmented = cad.change_segmentation(sentence=nfc_converted)
+		dataset.append((converted, lowered))
 
 		len_combined = len(converted.encode('utf-8')) + len(lowered.encode('utf-8'))
 		if len_combined > 511:
