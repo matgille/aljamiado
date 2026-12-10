@@ -4,13 +4,15 @@ https://en.wikipedia.org/wiki/Aljamiado (règles codées en dur dans
 dicts/wikipedia_rules.json).
 
 Usage :
-    python transliterate.py --to-aljamia corpus.txt            # latin -> aljamiado
-    python transliterate.py --to-latin corpus.txt               # aljamiado -> latin (approché)
-    cat corpus.txt | python transliterate.py --to-aljamia       # stdin -> stdout
+    python transliterate.py --to-aljamia corpus.txt            # fichier latin -> aljamiado
+    python transliterate.py --to-aljamia "phrase en latin"      # phrase directe -> aljamiado
+    python transliterate.py --to-latin corpus.txt               # fichier aljamiado -> latin (approché)
+    python transliterate.py --to-latin "phrase en aljamiado"    # phrase directe -> latin
 """
 
 import argparse
 import json
+import os
 import re
 import sys
 import unicodedata
@@ -128,15 +130,19 @@ def to_latin(text, rules):
 def main():
 	parser = argparse.ArgumentParser(description="Translittération aljamiado par règles (source : page Wikipédia Aljamiado)")
 	group = parser.add_mutually_exclusive_group(required=True)
-	group.add_argument("--to-aljamia", metavar="FICHIER", help="convertit un corpus latin en aljamiado")
-	group.add_argument("--to-latin", metavar="FICHIER", help="convertit un corpus aljamiado en latin (approché)")
+	group.add_argument("--to-aljamia", metavar="ENTREE", help="convertit en aljamiado : chemin d'un fichier corpus, ou directement une phrase entre guillemets")
+	group.add_argument("--to-latin", metavar="ENTREE", help="convertit en latin (approché) : chemin d'un fichier corpus, ou directement une phrase en aljamiado entre guillemets")
 	parser.add_argument("--rules", default=RULES_PATH, help="chemin du fichier de règles JSON")
 	parser.add_argument("-o", "--output", help="fichier de sortie (stdout par défaut)")
 	args = parser.parse_args()
 
 	rules = load_rules(args.rules)
-	with open(args.to_aljamia or args.to_latin, encoding="utf-8") as f:
-		corpus = f.read()
+	entree = args.to_aljamia or args.to_latin
+	if os.path.isfile(entree):
+		with open(entree, encoding="utf-8") as f:
+			corpus = f.read()
+	else:
+		corpus = entree
 	result = to_aljamiado(corpus, rules) if args.to_aljamia else to_latin(corpus, rules)
 	if args.output:
 		with open(args.output, "w", encoding="utf-8") as f:
