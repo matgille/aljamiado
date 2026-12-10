@@ -1,6 +1,8 @@
 import json
 import random
 import re
+import unicodedata
+
 import tqdm
 import ramistes as rm
 import create_artificial_data as cad
@@ -12,6 +14,7 @@ def main(gold_file):
 	conversion_dict = cad.create_conversion_dict()
 	data = cad.import_xml_to_dict(input_dir="/home/mgl/Bureau/Travail/projets/Biblissima-Text/Transform/test_data/TEI/")
 	data = random.sample(data, 300000)
+	data = random.sample(data, 1000)
 
 	dataset = []
 	for example in tqdm.tqdm(data):
@@ -23,15 +26,18 @@ def main(gold_file):
 		ramisted = rm.normaliser_texte(without_punct)
 		lowered = ramisted.lower()
 		# On ajoute de la segmentation aléatoire.
-		segmented = cad.change_segmentation(sentence=lowered)
-		converted = cad.treat_sentence(segmented, conversion_dict=conversion_dict)
-		dataset.append((converted, lowered))
+		# converted = cad.treat_sentence(segmented, conversion_dict=conversion_dict)
+		converted = cad.treat_sentence(lowered, conversion_dict=conversion_dict)
+		nfc_converted = unicodedata.normalize('NFC', converted)
+		segmented = cad.change_segmentation(sentence=nfc_converted)
+		dataset.append((segmented, lowered))
 
 		len_combined = len(converted.encode('utf-8')) + len(lowered.encode('utf-8'))
 		if len_combined > 511:
 			continue
 
-	dataset = random.sample(dataset, 100000)
+	# dataset = random.sample(dataset, 100000)
+	dataset = random.sample(dataset, 300)
 	with open("/media/mgl/stock/BLT/dataset/aljamie.tsv", "w") as outfile:
 		for source, _ in dataset:
 			outfile.write(source + "\n")

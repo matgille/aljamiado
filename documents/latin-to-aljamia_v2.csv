@@ -1,5 +1,5 @@
 Latin,Abjad,Unicode,Position,Probs,Regexp,ordre,exclude
-&,اِ,,,,&,1,
+&,اِ,,,,[&⅋],1,
 a,اَ,,initiale,,(^|(?<=\s))a,1,
 bla,بَل,,initial ou après consonne,,(^|(?<=[^aeiou]|\s))bl(?=a),1,
 ble,بَال,,initial ou après consonne,,(^|(?<=[^aeiou]|\s))bl(?=ae),1,

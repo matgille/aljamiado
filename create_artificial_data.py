@@ -9,15 +9,21 @@ import glob
 import re
 from collections import OrderedDict
 
+import ramistes as rm
 
 input_dir = "data/xml"
 
-def import_xml_to_dict():
+def import_xml_to_dict(input_dir):
 	tei_namespace = {"tei": "http://www.tei-c.org/ns/1.0"}
 	xml_files = glob.glob(f"{input_dir}/*.xml")
 	sentences_pool = []
-	for xml_file in xml_files[:10]:
-		as_tree = ET.parse(xml_file)
+	for xml_file in xml_files:
+		print(f"Treating {xml_file}")
+		try:
+			as_tree = ET.parse(xml_file)
+		except ET.XMLSyntaxError:
+			print(f"Syntax error with file {xml_file}. Passing")
+			continue
 		xslt_path = "to_text.xsl"
 		xslt = ET.parse(xslt_path)
 		transform = ET.XSLT(xslt)
@@ -123,14 +129,62 @@ def compare_word_by_word(converted, target, orig):
 def treat_ramistes(sentence):
 
 
-	i_semi_voyelles = re.compile("([aeio]|\s)i([aeiou])")
+	i_semi_voyelles = re.compile("([aeio]|\s|^)i([aeiou])")
 	sentence = re.sub(i_semi_voyelles, r"\1j\2", sentence)
 
 
-	u_semi_voyelles = re.compile(r"([aeuio]|\s)u([aeiou])")
+	u_semi_voyelles = re.compile(r"([aeuio]|\s|^)u([aeiou])")
 	sentence = re.sub(u_semi_voyelles, r"\1v\2", sentence)
 
+
+	u_semi_voyelles = re.compile(r"([^aeiuosqpr])u([aeiou])")
+	sentence = re.sub(u_semi_voyelles, r"\1v\2", sentence)
+
+
+	u_semi_voyelles = re.compile(r"(\s|^)v([^aeiou])")
+	sentence = re.sub(u_semi_voyelles, r"\1u\2", sentence)
+
 	return sentence
+
+
+def change_segmentation(sentence):
+    """
+    Randomly introduces spaces (10% probability) and removes 10% of existing spaces in a sentence.
+
+    Args:
+        sentence (str): The input sentence to modify
+
+    Returns:
+        str: The modified sentence with random space changes
+    """
+    # Convert the sentence to a list of characters for easier manipulation
+    chars = list(sentence)
+
+    # Step 1: Randomly insert spaces (10% probability for each character)
+    i = 0
+    while i < len(chars):
+        if chars[i] != ' ' and random.random() < 0.1:  # 10% chance to insert space
+            chars.insert(i, ' ')
+            i += 1  # Skip the next character to avoid infinite loop
+        i += 1
+
+    # Step 2: Identify all space positions
+    space_positions = [i for i, char in enumerate(chars) if char == ' ']
+
+    # Step 3: Randomly remove 10% of spaces
+    num_spaces_to_remove = max(1, int(len(space_positions) * 0.1))
+    spaces_to_remove = random.sample(space_positions, min(num_spaces_to_remove, len(space_positions)))
+
+    # Remove spaces in reverse order to avoid index shifting issues
+    for pos in sorted(spaces_to_remove, reverse=True):
+        if pos < len(chars):  # Ensure we don't go out of bounds
+            chars.pop(pos)
+
+    # Convert back to string and clean up multiple spaces
+    modified_sentence = ' '.join(''.join(chars).split())
+
+    return modified_sentence
+
 
 def create_conversion_dict():
 	imported_table_path = "documents/latin-to-aljamia_v2.csv"
@@ -174,32 +228,88 @@ def main(example):
 		castilian_sentences = import_xml_to_dict()
 	if example:
 		castilian_sentences = [shorten_sentence(sentence, example) for sentence in castilian_sentences if example in sentence]
-		sentence = castilian_sentences[random.randint(0, len(castilian_sentences) - 1)]
-	else:
-		for i in range(30):
+		try:
 			sentence = castilian_sentences[random.randint(0, len(castilian_sentences) - 1)]
+		except ValueError:
+			sentence = example
+		print(sentence)
+		sentence = rm.normaliser_texte(sentence)
+		sentence = remove_punctuation(sentence)
+		print(sentence)
+		converted = convert(sentence.lower(), conversion_dict)
+		print(converted)
+	else:
+		sentences = []
+		for i in range(100_000):
+			sentence = castilian_sentences[random.randint(0, len(castilian_sentences) - 1)]
+			sentence = center_shorten_sentence(sentence)
 			print(sentence)
 			sentence = treat_ramistes(sentence)
+			sentence = remove_punctuation(sentence)
 			print(sentence)
 			converted = convert(sentence.lower(), conversion_dict)
 			print(converted)
-			# compare_word_by_word(converted=converted, target=target, orig=sentence)
+			sentences.append((sentence, converted))
+	# compare_word_by_word(converted=converted, target=target, orig=sentence)
 
-			with open("/home/mgl/Documents/artificial_data.txt", "a") as out_file:
-				out_file.write("\nq---\n")
-				out_file.write(f"{sentence}")
-				out_file.write(f"\n{converted}")
+	with open("artificial_data/artificial_data.txt", "w") as out_file:
+		for sentence, converted in sentences:
+			out_file.write("\n---\n")
+			out_file.write(f"{sentence}")
+			out_file.write(f"\n{converted}")
 
-def treat_sentence(sentence):
-	conversion_dict = create_conversion_dict()
-	sentence = treat_ramistes(sentence)
+def treat_sentence(sentence, conversion_dict):
+	sentence = rm.normaliser_texte(sentence)
 	converted = convert(sentence.lower(), conversion_dict)
 	return converted
 
+def remove_punctuation(sentence):
+	return re.sub(r'[\-\.,:\(\)/\[\];?!¿¡]', '', sentence)
 
 def shorten_sentence(sentence, word):
 	position_word = sentence.index(word)
-	return sentence[position_word - 20: position_word + 20]
+	left_start = max(0, position_word - 20)
+	right_end = min(len(sentence), position_word + 20)
+
+	# Find the closest space to the left
+	left_space = sentence.rfind(' ', 0, left_start)
+	if left_space == -1:
+		left_space = 0
+	else:
+		left_space += 1  # Move past the space
+
+	# Find the closest space to the right
+	right_space = sentence.find(' ', right_end)
+	if right_space == -1:
+		right_space = len(sentence)
+	else:
+		right_space += 1  # Move past the space
+
+	return sentence[left_space:right_space]
+
+
+def center_shorten_sentence(sentence):
+	splitted = sentence.split()
+	middle_word = splitted[len(splitted)//2]
+	position_word = sentence.index(middle_word)
+	left_start = max(0, position_word - 20)
+	right_end = min(len(sentence), position_word + 20)
+
+	# Find the closest space to the left
+	left_space = sentence.rfind(' ', 0, left_start)
+	if left_space == -1:
+		left_space = 0
+	else:
+		left_space += 1  # Move past the space
+
+	# Find the closest space to the right
+	right_space = sentence.find(' ', right_end)
+	if right_space == -1:
+		right_space = len(sentence)
+	else:
+		right_space += 1  # Move past the space
+
+	return sentence[left_space:right_space]
 
 
 if __name__ == '__main__':
