@@ -1,0 +1,314 @@
+{
+  "source": "https://en.wikipedia.org/wiki/Aljamiado",
+  "description": "Règles de translittération aljamiado <-> latin, codées en dur à partir de la seule page Wikipédia 'Aljamiado' (section Alphabet).",
+  "consonants": [
+    {
+      "latin": "ch",
+      "aljamiado": "جّ",
+      "ipa": "[t͡ʃ]",
+      "note": "jim + shadda"
+    },
+    {
+      "latin": "ll",
+      "aljamiado": "لّ",
+      "ipa": "[ʎ]",
+      "note": "lam + shadda"
+    },
+    {
+      "latin": "rr",
+      "aljamiado": "رّ",
+      "ipa": "[r]",
+      "note": "ra + shadda"
+    },
+    {
+      "latin": "ñ",
+      "aljamiado": "نّ",
+      "ipa": "[ɲ]",
+      "note": "nun + shadda"
+    },
+    {
+      "latin": "ss",
+      "aljamiado": "ش",
+      "ipa": "[s]"
+    },
+    {
+      "latin": "ce",
+      "aljamiado": "س",
+      "ipa": "[ts]",
+      "note": "c doux (soft c)"
+    },
+    {
+      "latin": "ci",
+      "aljamiado": "س",
+      "ipa": "[ts]"
+    },
+    {
+      "latin": "ç",
+      "aljamiado": "س",
+      "ipa": "[ts]"
+    },
+    {
+      "latin": "qu",
+      "aljamiado": "ك",
+      "ipa": "[k]",
+      "note": "avant a/o/u, le u se prononce : écrire كُو (k + damma + waw) ; avant e/i : ك seul"
+    },
+    {
+      "latin": "gu",
+      "aljamiado": "غ",
+      "ipa": "[g]",
+      "note": "uniquement avant e/i (u muet) ; sinon g suivi de u"
+    },
+    {
+      "latin": "ge",
+      "aljamiado": "ج",
+      "ipa": "[ʒ]",
+      "note": "g doux"
+    },
+    {
+      "latin": "gi",
+      "aljamiado": "ج",
+      "ipa": "[ʒ]"
+    },
+    {
+      "latin": "x",
+      "aljamiado": "شّ",
+      "ipa": "[ʃ]~[x]",
+      "note": "shin + shadda ; devant une consonne (ex. 'ex-') écrire ks : كس"
+    },
+    {
+      "latin": "p",
+      "aljamiado": "بّ",
+      "ipa": "[p]",
+      "note": "ba + shadda"
+    },
+    {
+      "latin": "b",
+      "aljamiado": "ب",
+      "ipa": "[b]~[β]"
+    },
+    {
+      "latin": "v",
+      "aljamiado": "ب",
+      "ipa": "[v]~[β]",
+      "note": "aucune distinction b/v en aljamiado"
+    },
+    {
+      "latin": "w",
+      "aljamiado": "و",
+      "ipa": "[w]"
+    },
+    {
+      "latin": "t",
+      "aljamiado": "ت",
+      "ipa": "[t]",
+      "note": "lettre ط existe pour /t/ non aspiré (initial/intervocalique) mais la table principale donne ت"
+    },
+    {
+      "latin": "d",
+      "aljamiado": "د",
+      "ipa": "[d]",
+      "note": "d dur en début de mot, après m/n ou après l ; sinon [ð] écrit ذ (ḏal)"
+    },
+    {
+      "latin": "j",
+      "aljamiado": "ج",
+      "ipa": "[ʒ]~[x]"
+    },
+    {
+      "latin": "g",
+      "aljamiado": "غ",
+      "ipa": "[g]",
+      "note": "g dur (ga/go/gu) ; g doux (ge/gi) -> ج"
+    },
+    {
+      "latin": "h",
+      "aljamiado": "ح",
+      "ipa": "[h]~[ħ]",
+      "note": "la page donne aussi ه/هـ pour h"
+    },
+    {
+      "latin": "k",
+      "aljamiado": "ك",
+      "ipa": "[k]",
+      "note": "variante ڧ (qaf maghrébin) pour /k/ non aspiré"
+    },
+    {
+      "latin": "c",
+      "aljamiado": "ك",
+      "ipa": "[k]",
+      "note": "c dur (ca/co/cu)"
+    },
+    {
+      "latin": "f",
+      "aljamiado": "ف",
+      "ipa": "[f]",
+      "note": "variante ڢ (fa maghrébin)"
+    },
+    {
+      "latin": "s",
+      "aljamiado": "ش",
+      "ipa": "[s]"
+    },
+    {
+      "latin": "z",
+      "aljamiado": "ز",
+      "ipa": "[dz]"
+    },
+    {
+      "latin": "r",
+      "aljamiado": "ر",
+      "ipa": "[ɾ]"
+    },
+    {
+      "latin": "l",
+      "aljamiado": "ل",
+      "ipa": "[l]"
+    },
+    {
+      "latin": "m",
+      "aljamiado": "م",
+      "ipa": "[m]"
+    },
+    {
+      "latin": "n",
+      "aljamiado": "ن",
+      "ipa": "[n]"
+    },
+    {
+      "latin": "y",
+      "aljamiado": "ي",
+      "ipa": "[j]"
+    }
+  ],
+  "vowels_mid_word": {
+    "a": "َ",
+    "e": "َا",
+    "i": "ِ",
+    "o": "ُ",
+    "u": "ُ",
+    "note": "o et u sont confondus (damma) ; e s'écrit fatha + alif"
+  },
+  "vowels_word_initial": {
+    "a": "اَ",
+    "e": "ءَا",
+    "i": "اِ",
+    "o": "اُ",
+    "u": "اُ",
+    "note": "en début de mot, alif sert de support de voyelle ; pour e, hamza + alif"
+  },
+  "vowel_sequences": [
+    {
+      "latin": "ie",
+      "aljamiado": "ِيَا",
+      "note": "diphtongue en i, alif supplémentaire pour ie"
+    },
+    {
+      "latin": "ia",
+      "aljamiado": "ِيَ"
+    },
+    {
+      "latin": "io",
+      "aljamiado": "ِيُ"
+    },
+    {
+      "latin": "iu",
+      "aljamiado": "ِيُ"
+    },
+    {
+      "latin": "ue",
+      "aljamiado": "ُوَا",
+      "note": "diphtongue en u, alif supplémentaire pour ue"
+    },
+    {
+      "latin": "ua",
+      "aljamiado": "ُوَ",
+      "note": "diphtongue en u"
+    },
+    {
+      "latin": "ui",
+      "aljamiado": "ُاِ",
+      "note": "hiatus selon la table de la page (ex. Ruido)"
+    },
+    {
+      "latin": "uo",
+      "aljamiado": "ُوُ"
+    },
+    {
+      "latin": "au",
+      "aljamiado": "َاُ",
+      "note": "hiatus : au utilise un alif pour porter le u (ex. Aunque)"
+    },
+    {
+      "latin": "ae",
+      "aljamiado": "َاَا"
+    },
+    {
+      "latin": "ea",
+      "aljamiado": "َااَ",
+      "note": "hiatus (ex. Realidad)"
+    },
+    {
+      "latin": "eo",
+      "aljamiado": "َااُ"
+    },
+    {
+      "latin": "oe",
+      "aljamiado": "ُاَا"
+    }
+  ],
+  "final_sukun": {
+    "enabled": true,
+    "note": "une consonne en fin de mot ou suivie d'une autre consonne reçoit un sukun (ْ) si elle ne porte pas déjà une voyelle"
+  },
+  "reverse": {
+    "note": "translittération inverse aljamiado -> latin, nécessairement approchée (o/u confondus, b/v confondus, e/i du judéo-espagnol non couverts)",
+    "letter_map": {
+      "بّ": "p",
+      "ب": "b",
+      "ت": "t",
+      "ث": "t",
+      "جّ": "ch",
+      "ج": "j",
+      "ح": "h",
+      "ه": "h",
+      "خ": "j",
+      "د": "d",
+      "ذ": "d",
+      "رّ": "rr",
+      "ر": "r",
+      "ز": "z",
+      "س": "c",
+      "شّ": "x",
+      "ش": "s",
+      "ص": "s",
+      "ض": "d",
+      "ط": "t",
+      "ظ": "d",
+      "ع": "'",
+      "غ": "g",
+      "ف": "f",
+      "ڢ": "f",
+      "ق": "k",
+      "ڧ": "k",
+      "ك": "k",
+      "لّ": "ll",
+      "ل": "l",
+      "م": "m",
+      "نّ": "ñ",
+      "ن": "n",
+      "و": "w",
+      "ي": "y",
+      "ا": "",
+      "ء": "'"
+    },
+    "diacritic_map": {
+      "َ": "a",
+      "ِ": "i",
+      "ُ": "u",
+      "ْ": "",
+      "ّ": "",
+      "َا": "e"
+    }
+  }
+}
